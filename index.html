@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopFlow — Modern Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">SHOPFLOW</div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <nav>
+    <div class="nav-logo" onclick="goto('home')">Shop<span>Flow</span></div>
+    <div class="nav-links" id="navLinks">
+      <button onclick="goto('home')" class="active" id="nav-home">Home</button>
+      <button onclick="goto('products')" id="nav-products">Products</button>
+      <button onclick="goto('cart')" id="nav-cart-link">Cart</button>
+    </div>
+    <button class="nav-cart" onclick="goto('cart')">
+      🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-tag">✦ New Collection 2025</div>
+      <h1>Discover Products<br>You'll <span class="grad">Actually Love</span></h1>
+      <p>Curated selection of premium products with seamless ordering and fast delivery to your doorstep.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goto('products')">Shop Now →</button>
+        <button class="btn-outline" onclick="goto('cart')">View Cart</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+      <div class="stat"><div class="stat-num">10k+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+      <div class="stat"><div class="stat-num">24hr</div><div class="stat-label">Delivery</div></div>
+    </div>
+    <div class="section-title">Featured Products</div>
+    <div class="section-sub">Handpicked favourites just for you</div>
+    <div class="featured-grid" id="featuredGrid"></div>
+    <div style="text-align:center;">
+      <button class="btn-outline" onclick="goto('products')">View All Products →</button>
+    </div>
+  </div>
+
+  <!-- PRODUCTS PAGE -->
+  <div class="page" id="page-products">
+    <div style="padding-top:20px;">
+      <div class="section-title">All Products</div>
+      <div class="section-sub">Browse our complete collection</div>
+      <div class="filter-bar">
+        <span>Filter:</span>
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('electronics', this)">Electronics</button>
+        <button class="filter-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+        <button class="filter-btn" onclick="filterProducts('lifestyle', this)">Lifestyle</button>
+        <button class="filter-btn" onclick="filterProducts('home', this)">Home</button>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search products..." oninput="searchProducts(this.value)" />
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+
+  <!-- CART PAGE -->
+  <div class="page" id="page-cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <span class="item-count" id="cartItemCount">0 items</span>
+    </div>
+    <div id="cartContent"></div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div class="page" id="page-checkout">
+    <div style="margin-bottom:24px;">
+      <div class="section-title">Checkout</div>
+      <div class="section-sub">Complete your order details below</div>
+    </div>
+    <div class="checkout-layout">
+      <div>
+        <div class="form-section">
+          <h3><span class="step-num">1</span> Personal Details</h3>
+          <div class="form-grid">
+            <div class="form-group" id="fg-fullname">
+              <label>Full Name *</label>
+              <input type="text" id="fullname" placeholder="John Smith" oninput="validateField('fullname')" />
+              <span class="err-msg">Please enter your full name</span>
+            </div>
+            <div class="form-group" id="fg-mobile">
+              <label>Mobile Number *</label>
+              <input type="tel" id="mobile" placeholder="+91 98765 43210" oninput="validateField('mobile')" />
+              <span class="err-msg">Enter a valid 10-digit number</span>
+            </div>
+            <div class="form-group full" id="fg-email">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="john@example.com" oninput="validateField('email')" />
+              <span class="err-msg">Enter a valid email address</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3><span class="step-num">2</span> Delivery Address</h3>
+          <div class="form-grid">
+            <div class="form-group full" id="fg-street">
+              <label>Street Address *</label>
+              <input type="text" id="street" placeholder="123, Main Street, Apt 4B" oninput="validateField('street')" />
+              <span class="err-msg">Please enter your street address</span>
+            </div>
+            <div class="form-group" id="fg-city">
+              <label>City *</label>
+              <input type="text" id="city" placeholder="Mumbai" oninput="validateField('city')" />
+              <span class="err-msg">Please enter your city</span>
+            </div>
+            <div class="form-group" id="fg-state">
+              <label>State *</label>
+              <input type="text" id="state" placeholder="Maharashtra" oninput="validateField('state')" />
+              <span class="err-msg">Please enter your state</span>
+            </div>
+            <div class="form-group" id="fg-pincode">
+              <label>Pincode *</label>
+              <input type="text" id="pincode" placeholder="400001" oninput="validateField('pincode')" />
+              <span class="err-msg">Enter a valid 6-digit pincode</span>
+            </div>
+            <div class="form-group full">
+              <label>Delivery Notes (optional)</label>
+              <textarea id="notes" placeholder="e.g. Leave at door, call before delivery..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cart-summary" style="position:sticky; top:84px;">
+          <div class="summary-title">Order Summary</div>
+          <div id="checkoutItemsPreview"></div>
+          <div id="checkoutSummaryRows"></div>
+
+          <!-- <button class="btn-place-order" onclick="placeOrder()" id="placeOrderBtn">✓ Place Order</button> -->
+          <div style="text-align:center;margin-top:20px;">
+
+    <h3>Scan & Pay using UPI</h3>
+
+    <div id="qrcode"
+         style="display:flex;
+                justify-content:center;
+                margin:20px 0;">
+    </div>
+
+    <p style="margin-bottom:15px;">
+       Use GPay / PhonePe / Paytm
+    </p>
+
+    <button class="btn-place-order"
+            id="placeOrderBtn"
+            onclick="confirmPayment()">
+
+        I Have Paid
+
+    </button>
+
+</div> 
+          
+          <div class="secure-note">🔒 Secure checkout — your data is safe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS PAGE -->
+  <div class="page" id="page-success">
+    <div class="success-circle">✓</div>
+    <div class="success-title">Order Placed!</div>
+    <div class="success-sub">Thank you for your order. We'll send a confirmation to your email and start processing right away.</div>
+    <div class="order-id-box" id="successOrderId">—</div>
+    <div class="success-actions">
+      <button class="btn-primary" onclick="goto('home')">Continue Shopping</button>
+      <button class="btn-download" onclick="downloadOrderCSV()">⬇ Download Order (Excel/CSV)</button>
+      <button class="btn-download" onclick="goto('products')">🛍 Browse More</button>
+    </div>
+    <div style="margin-top:40px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:560px;width:100%;text-align:left;" id="orderReceipt"></div>
+  </div>
+
+  <!-- Scripts — order matters -->
+  <script src="data/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</body>
+</html>

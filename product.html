@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="product-container">
+
+  <!-- IMAGE -->
+  <div class="product-image">
+    <img id="pimg" src="" alt="product">
+  </div>
+
+  <!-- DETAILS -->
+  <div class="product-details">
+    <h1 id="pname"></h1>
+    <h2 id="pprice"></h2>
+
+    <!-- SHORT DESC -->
+    <p id="pdesc"></p>
+
+    <!-- FULL DESC (NEW) -->
+    <p id="pfulldesc"></p>
+
+    <button onclick="addToCartFromPage()" class="btn-primary">
+      Add to Cart
+    </button>
+  </div>
+
+</div>
+
+<script src="data/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/product.js"></script>
+
+</body>
